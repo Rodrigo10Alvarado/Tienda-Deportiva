@@ -1,0 +1,547 @@
+/* =========================================
+   1. Configuración General y Variables
+   ========================================= */
+:root {
+    --color-primary: #d4ff00; /* Amarillo Neón Deportivo */
+    --color-primary-dark: #b8de00; 
+    --color-dark: #000000;
+    --color-dark-light: #1a1a1a;
+    --color-white: #ffffff;
+    --color-gray-bg: #ffffff;
+    --color-gray-text: #858585;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+    --shadow-dark: 0 10px 30px rgba(0,0,0,0.3);
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-bold: 900;
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en menú */
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    line-height: 1.6;
+}
+
+/* Clases de Utilidad */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container-fluid {
+    width: 100%;
+}
+
+.text-center { text-align: center; }
+.relative-content { position: relative; z-index: 5; }
+
+/* Títulos y Subtítulos Decorativos */
+h1, h2, h3, h4 {
+    text-transform: uppercase;
+    font-weight: var(--font-bold);
+    letter-spacing: 1px;
+}
+
+.section-subtitle {
+    color: var(--color-gray-text);
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Linea decorativa bajo los H2 principales */
+.text-center + h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-primary);
+    margin: 10px auto 0;
+}
+
+.highlight { color: var(--color-primary); }
+.highlight-dark { color: var(--color-dark); border-bottom: 3px solid var(--color-primary); }
+
+/* Decoración para cuadrículas y tarjetas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    align-items: center;
+}
+
+.card-shadow {
+    box-shadow: var(--shadow-dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. Botones Decorativos
+   ========================================= */
+.btn-main, .btn-secondary, .btn-main-dark, .btn-cta-small {
+    display: inline-block;
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.btn-main {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn-main:hover {
+    background-color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+    margin-left: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.btn-main-dark {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    width: 100%;
+}
+
+.btn-main-dark:hover {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn-text {
+    color: var(--color-dark);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn-text:hover { color: var(--color-primary); padding-left: 5px; }
+
+/* =========================================
+   3. Encabezado (Header)
+   ========================================= */
+.header {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo .dot { color: var(--color-primary); }
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav ul li a {
+    color: var(--color-white);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.nav ul li a:not(.btn-cta-small):hover {
+    color: var(--color-primary);
+}
+
+/* Botón pequeño en menú */
+.btn-cta-small {
+    padding: 8px 20px;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    border-radius: 20px;
+}
+
+.btn-cta-small:hover {
+    background-color: var(--color-primary);
+}
+
+/* =========================================
+   4. Hero (Portada)
+   ========================================= */
+.hero {
+    height: 100vh;
+    /* Imagen de acción dinámica */
+    background: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--color-white);
+    padding-top: 80px; /* Offset para el header fixed */
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.4));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 5px 15px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* =========================================
+   5. Acerca de (About) Decorado
+   ========================================= */
+.about {
+    padding: 100px 0;
+    background: url('https://www.transparenttextures.com/patterns/az-subtle.png'), var(--color-gray-bg);
+}
+
+.about-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.stat-item {
+    background-color: var(--color-white);
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    border-top: 5px solid var(--color-primary);
+}
+
+.stat-item h3 { font-size: 3rem; color: var(--color-dark); }
+.stat-item p { color: var(--color-gray-text); text-transform: uppercase; font-size: 0.8rem; }
+
+/* =========================================
+   6. Productos (Tarjetas Decorativas)
+   ========================================= */
+.products {
+    padding: 100px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-dark);
+}
+
+.card-img-container {
+    height: 250px;
+    overflow: hidden;
+}
+
+.card-img-container img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .card-img-container img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.card-content p { color: var(--color-gray-text); margin-bottom: 20px; font-size: 0.95rem; }
+
+/* =========================================
+   7. Testimonios Decorado
+   ========================================= */
+.testimonials {
+    padding: 120px 0;
+    background: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+    background-attachment: fixed; /* Efecto Paralaje */
+    position: relative;
+    color: var(--color-white);
+}
+
+.overlay-dark {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    z-index: 1;
+}
+
+.quote-icon {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 30px;
+}
+
+blockquote {
+    font-size: 1.8rem;
+    font-style: italic;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.testimonial-author img {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--color-primary);
+}
+
+.author-name { display: block; font-weight: bold; font-size: 1.1rem; text-transform: uppercase; }
+.author-title { color: var(--color-gray-text); }
+
+/* =========================================
+   8. Galería y Blog Decorativos
+   ========================================= */
+.gallery { padding: 80px 0 0 0; }
+.gallery h2 { margin-bottom: 20px;}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0; /* Sin espacio para efecto moderno de mosaico */
+}
+
+.gallery-item {
+    overflow: hidden;
+    height: 300px;
+}
+
+.gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+    filter: grayscale(100%); /* Efecto decorativo inicial */
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1) rotate(2deg);
+    filter: grayscale(0%);
+}
+
+/* Blog */
+.blog { padding: 100px 0; background-color: var(--color-gray-bg); }
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.blog-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    align-items: center;
+}
+
+.blog-card img { width: 150px; height: 100%; object-fit: cover; }
+.blog-content { padding: 20px; }
+.blog-date { color: var(--color-gray-text); font-size: 0.8rem; }
+.blog-content h4 { margin: 5px 0; }
+
+/* =========================================
+   9. Contacto (Formulario y Decoración)
+   ========================================= */
+.contact { padding: 100px 0; }
+
+.contact .grid-2 { gap: 0; } /* Sin gap para unir imagen y form */
+
+.contact-image {
+    background-size: cover; background-position: center;
+    height: 100%; padding: 60px;
+    position: relative;
+    color: var(--color-white);
+    display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.contact-image h3 { position: relative; z-index: 2; font-size: 2rem; margin-bottom: 10px; color: var(--color-primary); }
+.contact-image p { position: relative; z-index: 2; opacity: 0.8; }
+
+.contact-form {
+    padding: 60px;
+    background-color: var(--color-white);
+}
+
+.input-group { margin-bottom: 15px; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: var(--color-gray-bg);
+    border-radius: 5px;
+    font-family: var(--font-main);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+/* =========================================
+   10. Pie de Página (Footer Completo)
+   ========================================= */
+.footer {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 80px 0 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer h4 { margin-bottom: 20px; position: relative; padding-bottom: 10px;}
+.footer h4::after {
+    content:''; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; background-color: var(--color-primary);
+}
+
+.footer-about .logo { margin-bottom: 15px; }
+.footer-about p { color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem;}
+
+.footer-socials a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: var(--transition);
+}
+
+.footer-socials a:hover { color: var(--color-primary); }
+
+.footer-links ul { list-style: none; }
+.footer-links ul li { margin-bottom: 10px; }
+.footer-links ul li a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links ul li a:hover { color: var(--color-primary); padding-left: 5px; }
+
+.footer-contact p { color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+.footer-contact i { color: var(--color-primary); margin-right: 10px; }
+
+.footer-bottom {
+    background-color: var(--color-dark-light);
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+}
+
+/* =========================================
+   11. Media Queries (Responsive)
+   ========================================= */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 3rem; }
+    .grid-2, .footer-grid, .blog-grid { grid-template-columns: 1fr; }
+    .hero-secondary { margin-left: 0; margin-top: 10px; }
+    .footer-about, .footer-links, .footer-contact { text-align: center; }
+    .footer h4::after { left: 50%; transform: translateX(-50%); }
+    .footer-stats { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .nav { display: none; } /* En una web real aquí iría un menú hamburguesa */
+    .about-stats { flex-direction: column; align-items: center; }
+    .blog-card { flex-direction: column; }
+    .blog-card img { width: 100%; height: 150px; }
+    .contact-form, .contact-image { padding: 30px; }
+    .gallery-hide-mobile { display: none; }
+}
